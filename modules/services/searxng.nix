@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.searx =
-    { config, ... }:
+    { config, lib, ... }:
     let
       port = 8888;
       subdomain = "searx";
@@ -34,8 +34,9 @@
             favicon_resolver = "google";
           };
 
-          # engines = lib.mapAttrsToList (name: value: { inherit name; } // value) {
-          # };
+          engines = lib.mapAttrsToList (name: value: { inherit name; } // value) {
+            "brave".disabled = true;
+          };
 
           enabled_plugins = [
             "Basic Calculator"
