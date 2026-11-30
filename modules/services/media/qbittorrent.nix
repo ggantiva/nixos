@@ -40,6 +40,7 @@
           Core.AutoDeleteAddedTorrentFile = "Always";
 
           Preferences.WebUI = {
+            username = "admin";
             Password_PBKDF2 = "@ByteArray(81hDQhW898bx7J6YVDQqug==:PxQ+tjI064ZYLsoEv/17ZV7DI4sYv70VN7Rg474CepQugoCHXXe+SrzQDcoxU2A6OQDONYPadKMxIRFjlL4ebg==)";
           };
         };
@@ -69,10 +70,7 @@
       domain = "${subdomain}.${config.constants.domain}";
     in
     lib.mkIf config.services.qbittorrent.enable {
-      sops.secrets."homepage/qbittorrent" = { };
-
       custom.homepage = {
-        environmentFiles = [ config.sops.secrets."homepage/qbittorrent".path ];
         services.qbittorrent = {
           group = "Media";
           name = "qBittorrent";
@@ -81,11 +79,6 @@
           description = "BitTorrent Client";
           siteMonitor = "https://${domain}";
           weight = 5;
-          widget = {
-            type = "qbittorrent";
-            url = "https://${domain}";
-            key = "{{HOMEPAGE_VAR_QBITTORENT_KEY}}";
-          };
         };
       };
     };
