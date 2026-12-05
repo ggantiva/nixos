@@ -51,14 +51,24 @@
       domain = "${subdomain}.${config.constants.domain}";
     in
     lib.mkIf config.services.bookorbit.enable {
-      custom.homepage.services.bookorbit = {
-        group = "Media";
-        name = "BookOrbit";
-        icon = "bookorbit.png";
-        href = "https://${domain}";
-        description = "Ebook & Audiobook Manager";
-        siteMonitor = "https://${domain}";
-        weight = 6;
+      sops.secrets."homepage/bookorbit" = { };
+
+      custom.homepage = {
+        environmentFiles = [ config.sops.secrets."homepage/bookorbit".path ];
+        services.bookorbit = {
+          group = "Media";
+          name = "BookOrbit";
+          icon = "bookorbit.png";
+          href = "https://${domain}";
+          description = "Ebook & Audiobook Manager";
+          siteMonitor = "https://${domain}";
+          weight = 6;
+          widget = {
+            type = "bookorbit";
+            url = "https://${domain}";
+            key = "{{HOMEPAGE_VAR_BOOKORBIT_KEY}}";
+          };
+        };
       };
     };
 }
